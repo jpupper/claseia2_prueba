@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PaperMaster - Obras de arte en origami y pliegues geométricos. Descubre el arte del papel plegado, tutoriales interactivos y piezas únicas de colección.">
+    <title>PaperMaster | El Arte del Origami & Diseño en Papel</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Filtro SVG para la textura de papel premium en toda la página -->
+    <svg style="position: fixed; pointer-events: none; width: 0; height: 0;" aria-hidden="true">
+        <filter id="paper-texture">
+            <!-- Ruido de fibra de papel -->
+            <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="4" result="noise" />
+            <!-- Ajuste del contraste y transparencia del grano -->
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.055 0" result="coloredNoise" />
+            <!-- Fusión de la textura sobre el fondo de la web -->
+            <feBlend mode="multiply" in="SourceGraphic" in2="coloredNoise" result="blend" />
+        </filter>
+    </svg>
+
+    <!-- Header / Navbar -->
+    <header class="navbar" id="main-header">
+        <div class="navbar-container">
+            <a href="#hero" class="navbar-logo" id="nav-logo">
+                <!-- SVG Icono Origami Crane -->
+                <svg viewBox="0 0 100 100" class="logo-svg">
+                    <polygon points="50,15 20,45 50,35 80,45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polygon points="50,35 20,45 50,85 80,45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polyline points="20,45 10,75 50,35" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    <polyline points="80,45 90,75 50,35" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">PaperMaster</span>
+            </a>
+            
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            
+            <nav class="nav-links" id="nav-menu">
+                <a href="#hero" class="nav-link active" id="link-inicio">Inicio</a>
+                <a href="#galeria" class="nav-link" id="link-galeria">Obras</a>
+                <a href="#taller" class="nav-link" id="link-taller">Taller</a>
+                <a href="#bio" class="nav-link" id="link-bio">El Maestro</a>
+                <a href="#contacto" class="nav-link" id="link-contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero">
+            <div class="hero-bg-folds"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-tag">Arte con Pliegues & Creatividad</div>
+                    <h1 class="hero-title">El alma del papel revelada en cada pliegue.</h1>
+                    <p class="hero-subtitle">
+                        Transformando simples hojas de papel en complejas esculturas llenas de vida, geometría y poesía visual. Sin cortes. Sin adhesivos. Solo paciencia y precisión.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#galeria" class="btn btn-primary" id="hero-btn-gallery">Explorar Colección</a>
+                        <a href="#taller" class="btn btn-secondary" id="hero-btn-simulator">Plegar un Papel</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-card-origami">
+                        <div class="origami-sculpture">
+                            <!-- SVG Grulla 3D Giratoria en CSS -->
+                            <svg viewBox="0 0 100 100" class="hero-origami-svg">
+                                <polygon points="50,10 15,50 50,40 85,50" class="poly-top" />
+                                <polygon points="50,40 15,50 50,90 85,50" class="poly-bottom" />
+                                <polygon points="15,50 5,80 50,40" class="poly-wing-l" />
+                                <polygon points="85,50 95,80 50,40" class="poly-wing-r" />
+                                <polygon points="50,40 40,75 50,90" class="poly-tail" />
+                                <polygon points="50,40 60,60 58,68 54,63 50,90" class="poly-head" />
+                            </svg>
+                        </div>
+                        <div class="shadow-sculpture"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-divider"></div>
+        </section>
+
+        <!-- Galería Section -->
+        <section class="gallery-section" id="galeria">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Colección Exclusiva</span>
+                    <h2 class="section-title">Obras Maestras</h2>
+                    <p class="section-subtitle">Modelos diseñados y plegados meticulosamente a mano a partir de una única hoja de papel cuadrada.</p>
+                </div>
+
+                <!-- Filtros de Galería -->
+                <div class="gallery-filters" id="gallery-filters">
+                    <button class="filter-btn active" data-filter="all" id="btn-filter-all">Todas las Obras</button>
+                    <button class="filter-btn" data-filter="aves" id="btn-filter-aves">Aves</button>
+                    <button class="filter-btn" data-filter="animales" id="btn-filter-animales">Animales</button>
+                    <button class="filter-btn" data-filter="naturaleza" id="btn-filter-naturaleza">Naturaleza</button>
+                    <button class="filter-btn" data-filter="mitico" id="btn-filter-mitico">Mitológico</button>
+                </div>
+
+                <!-- Grid de Obras -->
+                <div class="gallery-grid" id="gallery-grid">
+                    <!-- Obra 1: Grulla Dorada -->
+                    <div class="gallery-card" data-category="aves" id="card-grulla">
+                        <div class="card-image-container">
+                            <img src="assets/obra_grulla.png" alt="Grulla de Origami Dorada" class="card-image" loading="lazy">
+                            <div class="card-badge">Aves</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Grulla de Oro Imperial</h3>
+                            <p class="card-description">El símbolo definitivo de paz y longevidad, plegado con papel de seda con finas vetas de oro de 24 quilates.</p>
+                            <span class="card-meta">100 pliegues • Papel Washi Metalizado</span>
+                        </div>
+                    </div>
+
+                    <!-- Obra 2: Dragón Rojo -->
+                    <div class="gallery-card" data-category="mitico" id="card-dragon">
+                        <div class="card-image-container">
+                            <img src="assets/obra_dragon.png" alt="Dragón de Origami Rojo" class="card-image" loading="lazy">
+                            <div class="card-badge">Mitológico</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Ryū: Dragón Ancestral</h3>
+                            <p class="card-description">Una de las piezas más complejas, que detalla escamas, cuernos y garras dobladas a partir de una sola hoja de 80x80cm.</p>
+                            <span class="card-meta">420 pliegues • Papel Tant Texturizado</span>
+                        </div>
+                    </div>
+
+                    <!-- Obra 3: Flor de Loto -->
+                    <div class="gallery-card" data-category="naturaleza" id="card-loto">
+                        <div class="card-image-container">
+                            <img src="assets/obra_loto.png" alt="Flor de Loto Origami" class="card-image" loading="lazy">
+                            <div class="card-badge">Naturaleza</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Flor de Loto Zen</h3>
+                            <p class="card-description">Un diseño flotante y etéreo, con capas de pétalos cóncavos creados mediante pliegues curvos de alta precisión.</p>
+                            <span class="card-meta">80 pliegues • Papel Unryu Translúcido</span>
+                        </div>
+                    </div>
+
+                    <!-- Obra 4: Zorro Rojo -->
+                    <div class="gallery-card" data-category="animales" id="card-zorro">
+                        <div class="card-image-container">
+                            <img src="assets/obra_zorro.png" alt="Zorro de Origami Geométrico" class="card-image" loading="lazy">
+                            <div class="card-badge">Animales</div>
+                        </div>
+                        <div class="card-content">
+                            <h3 class="card-title">Zorro del Bosque</h3>
+                            <p class="card-description">Diseño contemporáneo de líneas geométricas puras y marcadas que realzan la esencia salvaje y astuta del zorro.</p>
+                            <span class="card-meta">65 pliegues • Papel Kraft Bicolor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Taller / Simulador Interactivo Section -->
+        <section class="taller-section" id="taller">
+            <div class="section-container">
+                <div class="taller-card-wrapper">
+                    <div class="taller-header">
+                        <span class="section-tag">Experiencia Interactiva</span>
+                        <h2 class="section-title">El Taller del Plegado</h2>
+                        <p class="section-subtitle">¿Alguna vez te has preguntado cómo nace una figura? Toma un papel virtual y experimenta la precisión del origami paso a paso.</p>
+                    </div>
+
+                    <div class="simulator-container" id="simulator-container">
+                        <!-- Lado del Papel Virtual -->
+                        <div class="simulator-canvas-area">
+                            <div class="paper-canvas">
+                                <!-- El papel interactivo que se irá deformando con CSS/SVG -->
+                                <div class="virtual-paper-wrapper">
+                                    <div class="virtual-paper" id="virtual-paper">
+                                        <!-- Líneas de pliegue interactivas y caras -->
+                                        <div class="paper-face front" id="paper-front">
+                                            <!-- Icono del paso actual dibujado -->
+                                            <svg viewBox="0 0 100 100" class="step-svg" id="step-svg-content">
+                                                <!-- Contenido cambiado por JS para cada paso -->
+                                                <rect x="25" y="25" width="50" height="50" fill="none" stroke="var(--primary-color)" stroke-width="1.5" stroke-dasharray="3 3"/>
+                                            </svg>
+                                        </div>
+                                        <div class="paper-face back" id="paper-back"></div>
+                                    </div>
+                                </div>
+                                <div class="paper-canvas-shadow" id="paper-shadow"></div>
+                            </div>
+                        </div>
+
+                        <!-- Lado de las Instrucciones -->
+                        <div class="simulator-controls">
+                            <div class="step-indicator">
+                                <span class="step-number" id="step-current">Paso 1</span>
+                                <span class="step-divider">/</span>
+                                <span class="step-total" id="step-max">Paso 5</span>
+                            </div>
+                            
+                            <h3 class="step-title" id="step-title">El Lienzo Inicial</h3>
+                            <p class="step-description" id="step-desc">
+                                Todo origami comienza con una hoja de papel perfectamente cuadrada. Este formato geométrico simboliza el equilibrio y el orden.
+                            </p>
+                            
+                            <!-- Barra de progreso -->
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" id="step-progress" style="width: 20%;"></div>
+                            </div>
+
+                            <div class="simulator-buttons">
+                                <button class="btn btn-secondary btn-icon" id="sim-prev" disabled>
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+                                    Atrás
+                                </button>
+                                <button class="btn btn-primary btn-icon" id="sim-next">
+                                    Plegar
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Biografía Section -->
+        <section class="bio-section" id="bio">
+            <div class="section-container">
+                <!-- Estructura de "Libro Abierto" o "Cuaderno de Bocetos" -->
+                <div class="notebook-wrapper">
+                    <div class="notebook-page left-page">
+                        <div class="polaroid-photo">
+                            <div class="tape tape-top"></div>
+                            <img src="assets/papermaster_studio.png" alt="PaperMaster plegando papel en su taller" class="polaroid-img">
+                            <div class="polaroid-caption">PaperMaster en pleno proceso creativo, Otoño 2026.</div>
+                        </div>
+                        <div class="notebook-creases"></div>
+                    </div>
+                    
+                    <div class="notebook-page right-page">
+                        <div class="notebook-content">
+                            <span class="notebook-tag">El Creador</span>
+                            <h2 class="notebook-heading">Biografía de "PaperMaster"</h2>
+                            <p class="notebook-text highlight">
+                                "El papel tiene memoria. Cada vez que marcas una línea, le enseñas al papel a recordar. Mi meta es que ese recuerdo sea hermoso".
+                            </p>
+                            <p class="notebook-text">
+                                Nacido de la fascinación por la geometría y las texturas orgánicas, **PaperMaster** (nombre artístico de Mateo S.) es un maestro del plegado contemporáneo con más de 12 años de trayectoria. Rechaza las tijeras y el pegamento; su filosofía reside en el purismo matemático del origami clásico japonés combinado con técnicas modernas de teselados y pliegues curvos.
+                            </p>
+                            <p class="notebook-text">
+                                Sus obras no son solo objetos de decoración, sino meditaciones físicas. Cada escultura comienza como un mapa de pliegues (*crease pattern*) calculado digitalmente, pero cobrado vida con la calidez de sus manos, utilizando papeles finos traídos de pequeños molinos tradicionales en Kioto y Nepal.
+                            </p>
+                            
+                            <div class="signature-area">
+                                <span class="signature-title">Plegado a mano por,</span>
+                                <div class="signature-svg-container">
+                                    <!-- Dibujo de firma estilizada o grulla geométrica fina -->
+                                    <svg viewBox="0 0 150 50" class="signature-svg">
+                                        <path d="M15,35 C35,15 65,5 95,25 C115,35 125,45 135,30 C145,15 120,10 110,25 C100,40 115,45 125,35 C135,25 140,15 145,20" fill="none" stroke="var(--primary-color)" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="5" y1="38" x2="35" y2="38" stroke="var(--accent-color)" stroke-width="1.5" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto Section (Sobre interactivo) -->
+        <section class="contact-section" id="contacto">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-tag">Enviame un Mensaje</span>
+                    <h2 class="section-title">Encarga tu Pieza o Saluda</h2>
+                    <p class="section-subtitle">¿Quieres una obra a pedido o necesitas talleres de origami? Pliégate a mí.</p>
+                </div>
+
+                <!-- El contenedor del sobre interactivo 3D -->
+                <div class="envelope-wrapper" id="envelope-wrapper">
+                    <!-- Envelope -->
+                    <div class="envelope" id="envelope">
+                        <!-- Parte trasera del sobre (visible cuando está cerrado) -->
+                        <div class="envelope-back"></div>
+                        
+                        <!-- Solapa superior (cierra el sobre) -->
+                        <div class="envelope-flap" id="envelope-flap"></div>
+                        
+                        <!-- Lados del sobre (izquierdo y derecho) que doblan hacia adentro -->
+                        <div class="envelope-pocket"></div>
+                        
+                        <!-- La carta interior que se desliza hacia arriba con el formulario -->
+                        <div class="letter" id="letter">
+                            <form class="contact-form" id="contact-form" onsubmit="return false;">
+                                <h3 class="form-title">Petición de Plegado</h3>
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="form-name">Nombre</label>
+                                        <input type="text" id="form-name" placeholder="Tu nombre" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="form-email">Correo Electrónico</label>
+                                        <input type="email" id="form-email" placeholder="tu@correo.com" required>
+                                    </div>
+                                    <div class="form-group full-width">
+                                        <label for="form-message">Mensaje / Encargo</label>
+                                        <textarea id="form-message" rows="3" placeholder="¿Qué figura te gustaría plegar hoy?" required></textarea>
+                                    </div>
+                                    <div class="form-group full-width text-center">
+                                        <button type="submit" class="btn btn-primary" id="btn-submit-contact">Sellar & Enviar</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Botón para abrir el sobre en móviles si el hover no se activa o para incentivar acción -->
+                    <button class="btn btn-secondary envelope-action-btn" id="btn-toggle-envelope">Hacer clic para abrir la carta</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 100 100" class="logo-svg-footer">
+                        <polygon points="50,15 20,45 50,35 80,45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polygon points="50,35 20,45 50,85 80,45" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                    </svg>
+                    <span>PaperMaster</span>
+                </div>
+                <p class="footer-tagline">El arte ancestral del papel recreado paso a paso con una mirada moderna.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4 class="footer-title">Navegación</h4>
+                <a href="#hero">Inicio</a>
+                <a href="#galeria">Obras</a>
+                <a href="#taller">El Taller</a>
+                <a href="#bio">Biografía</a>
+            </div>
+
+            <div class="footer-socials">
+                <h4 class="footer-title">Redes de Papel</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="Pinterest">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" aria-label="YouTube">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 7a2.4 2.4 0 0 0-2-2C19.3 4.7 12 4.7 12 4.7s-7.3 0-9 .3a2.4 2.4 0 0 0-2 2C.7 8.7.7 12 .7 12s0 3.3.3 5a2.4 2.4 0 0 0 2 2c1.7.3 9 .3 9 .3s7.3 0 9-.3a2.4 2.4 0 0 0 2-2c.3-1.7.3-5 .3-5s0-3.3-.3-5z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 PaperMaster. Diseñado con pasión de papel y geometría. Ningún árbol fue dañado en el desarrollo digital de esta web.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal para la galería -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar modal">&times;</button>
+        <div class="lightbox-content" id="lightbox-content">
+            <div class="lightbox-paper-card">
+                <!-- Secciones internas que simularán desdoblarse -->
+                <div class="lightbox-body">
+                    <div class="lightbox-image-container">
+                        <img src="" alt="" id="lightbox-img">
+                    </div>
+                    <div class="lightbox-details">
+                        <span class="lightbox-badge" id="lightbox-badge">Aves</span>
+                        <h3 class="lightbox-title" id="lightbox-title">Título de la Obra</h3>
+                        <p class="lightbox-desc" id="lightbox-desc">Descripción larga detallando la historia y el proceso detrás del plegado de la figura.</p>
+                        
+                        <div class="lightbox-specs">
+                            <div class="spec-item">
+                                <strong id="lightbox-folds">100</strong>
+                                <span>Pliegues</span>
+                            </div>
+                            <div class="spec-item">
+                                <strong id="lightbox-paper">Papel Washi</strong>
+                                <span>Tipo de Papel</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
